@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Special Gift - Penthera Leo</title>
+    <style>
+        /* Base Styling - Ekdum Premium Dark Look */
+        body { 
+            background: #000; color: #fff; font-family: 'Segoe UI', Roboto, sans-serif; 
+            margin: 0; padding: 0; overflow-x: hidden; display: flex; 
+            justify-content: center; align-items: center; min-height: 100vh;
+            touch-action: manipulation; /* Mobile click delay remove karne ke liye */
+        }
+
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(circle, #111, #000); }
+
+        /* Lock Screen Container */
+        #lock-screen { 
+            border: 2px solid #ffd700; padding: 40px 20px; border-radius: 25px; 
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3); background: rgba(0,0,0,0.95); 
+            transition: 0.8s ease-in-out; width: 85%; max-width: 400px; text-align: center;
+        }
+
+        .input-style { 
+            background: transparent; border: none; border-bottom: 2px solid gold; 
+            color: #fff; padding: 12px; font-size: 20px; text-align: center; 
+            outline: none; margin: 25px 0; width: 90%; letter-spacing: 2px;
+        }
+
+        /* Buttons Styling */
+        .step-btn {
+            background: linear-gradient(45deg, #ffd700, #ffaa00); border: none; color: #000;
+            padding: 15px 35px; font-size: 18px; border-radius: 50px; font-weight: bold;
+            cursor: pointer; transition: 0.3s; margin-top: 20px; width: 100%;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+        .step-btn:active { transform: scale(0.95); box-shadow: 0 0 40px gold; }
+
+        .hidden-section { display: none; opacity: 0; transition: 1s; width: 90%; max-width: 500px; text-align: center; }
+        .show-section { display: block !important; opacity: 1 !important; animation: fadeIn 1.2s ease-out; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Decorations */
+        .flower, .heart-float { position: fixed; top: -10%; z-index: 99; pointer-events: none; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        .heart-float { color: rgba(255, 50, 50, 0.4); z-index: -1; animation: floatUp 6s linear infinite; font-size: 25px; }
+        @keyframes floatUp { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+
+        #final-msg-box { border: 1.5px solid gold; padding: 25px; border-radius: 20px; background: rgba(255,215,0,0.08); margin-top: 25px; box-shadow: inset 0 0 15px rgba(255,215,0,0.1); }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div id="lock-screen">
+        <h1 style="color: gold; margin-bottom: 5px;">Hay, Sir ji 🙏</h1>
+        <p style="color: #aaa; font-size: 14px;">Enter Secret Code to Unlock My Best Friend's Gift</p>
+        <input type="password" id="passInput" class="input-style" placeholder=" sir ji Password Edhar">
+        <br>
+        <button class="step-btn" onclick="checkCode()">UNLOCK NOW ✨</button>
+    </div>
+
+    <div id="main-experience" class="hidden-section">
+        
+        <div id="stage1">
+            <h2 style="font-size: 38px; color: gold; margin-bottom: 10px; text-shadow: 0 0 10px gold;">Happy Birthday! 🎂</h2>
+            <p style="font-size: 18px; color: #eee;">Dear best friend 🎂️janamdin ki bahut sari badhaiyan meri taraf se!, Vaise Dekha Jayein To Tussi ek saal vaddhe nahi  ji buddhe😄️ho gye ho Hai na Aapko ek secret pata hain Es pure link ka ek ek purza maine aapne fingers se bnaya hain bole to coding se! so, last tak banne rahne Or comment jarur kerna kaisa laga Or abhi ruko jara next Dabao🎉!</p>
+            <button class="step-btn" onclick="openStage(2)">Next Surprise ➡️</button>
+        </div>
+
+        <div id="stage2" class="hidden-section">Ab aapne next daba hi diya hai to me hazeer hu😇️To bolo kya hukum mere Aaka😄️so, mazak side me rakthe hai me bas ye cahta hu ki Tussi Hamesha Hasdhe vasdhe raho 😊Tussi dil ke bahut achhe ho🤗but menu gussa bhut dilate ho😡(bad manners)per koi gal ni sir ji same same, Ruko jara saber kro last vala to baki hai final usse miss kyu kerna to chaliye suru kerte hain. aapki screen per see final per click karo abki baar to khud panthera leo aayega</div>
+            <button class="step-btn" onclick="openStage(3)">See Final Secret 🔓</button>
+        </div>
+
+        <div id="stage3" class="hidden-section">
+            <div id="final-msg-box">
+                <p id="final-type" style="font-size: 19px; line-height: 1.8; color: #fff; font-weight: 500;"></p>
+                <h3 style="color: gold; text-align: right; margin-top: 15px;">— Panthera Leo </h3>
+            </div>
+            <div style="font-size: 60px; margin-top: 25px; animation: bounce 2s infinite;">🌸✨🌹</div>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Core Logic
+        function checkCode() {
+            let p = document.getElementById('passInput').value.toLowerCase().trim();
+            if(p === "panthera leo") {
+                document.getElementById('lock-screen').style.transform = 'scale(0.5)';
+                document.getElementById('lock-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('lock-screen').style.display = 'none';
+                    document.getElementById('main-experience').classList.add('show-section');
+                    flowerBlast();
+                }, 800);
+            } else {
+                alert("Galat password, Mittar ji! Check karo fir se.");
+            }
+        }
+
+        function openStage(num) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            flowerBlast();
+            if (navigator.vibrate) navigator.vibrate([50, 50, 50]); 
+            
+            document.getElementById('stage1').classList.remove('show-section');
+            document.getElementById('stage1').style.display = 'none';
+            document.getElementById('stage2').classList.remove('show-section');
+            document.getElementById('stage2').style.display = 'none';
+            
+            let next = document.getElementById('stage' + num);
+            next.classList.add('show-section');
+
+            if(num === 3) {
+                runFinalType("ohh! aapne click ker hi diya To chalo me hazeer hu. So , dear best friend🎂️Happy Birthday! Finally ek saal kahtam huva aapki life ka essme aapko bhut sari khushi😊mili hogi or kuch sad😟moment bhi rahi hogi lekin ek secound (khushi)😄 aapka jigri nahi bole to real vali ,but  me duva kerta hu ki aapka ye saal 😟sadness nahi balki khusiyo🤗se bhara ho or aapko vo sab mile jo aap Achieve🎯kerna cahte ho! God bless you sir ji always be happy ! ENJOY 🥳YOUR DAY or ek baar fir se Happy birthday day sir ji, To yahan kahani samapt hoti hain'Aabra ka Dabra Gili Gili chun' BY BY.. ✨👊");
+            }
+        }
+
+        // 2. Typing Effect
+        function runFinalType(text) {
+            let i = 0; let target = document.getElementById("final-type");
+            function type() {
+                if (i < text.length) { target.innerHTML += text.charAt(i); i++; setTimeout(type, 55); }
+            }
+            type();
+        }
+
+        // 3. Flower & Heart Particles
+        function flowerBlast() {
+            for(let i = 0; i < 35; i++) {
+                setTimeout(() => {
+                    const f = document.createElement('div');
+                    f.style.position = 'fixed';
+                    f.style.top = '-10%';
+                    f.style.left = Math.random() * 100 + 'vw';
+                    f.style.fontSize = Math.random() * 25 + 20 + 'px';
+                    f.style.zIndex = '100';
+                    f.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                    f.innerText = ['🌸', '🌹', '🌻', '🌷', '🎂', '💖'][Math.floor(Math.random()*6)];
+                    document.body.appendChild(f);
+                    setTimeout(() => f.remove(), 5000);
+                }, i * 120);
+            }
+        }
+
+        setInterval(() => {
+            const h = document.createElement('div');
+            h.classList.add('heart-float');
+            h.innerHTML = '🥳';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 7000);
+        }, 1200);
+
+        // 4. Background Canvas Particles (Gold Dust)
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        let pArray = [];
+        class P {
+            constructor(x,y){ this.x=x; this.y=y; this.s=Math.random()*2.5+1; this.sx=Math.random()*1.5-0.75; this.sy=Math.random()*1.5-0.75; }
+            u(){ this.x+=this.sx; this.y+=this.sy; if(this.s>0.2) this.s-=0.015; }
+            d(){ ctx.fillStyle='rgba(255,215,0,0.35)'; ctx.beginPath(); ctx.arc(this.x,this.y,this.s,0,Math.PI*2); ctx.fill(); }
+        }
+        function animate(){
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            for(let i=0; i<pArray.length; i++){ pArray[i].u(); pArray[i].d(); if(pArray[i].s<=0.2){ pArray.splice(i,1); i--; } }
+            requestAnimationFrame(animate);
+        }
+        window.addEventListener('mousemove', e => { for(let i=0; i<2; i++) pArray.push(new P(e.x, e.y)) });
+        window.addEventListener('touchmove', e => { for(let i=0; i<2; i++) pArray.push(new P(e.touches[0].clientX, e.touches[0].clientY)) });
+        animate();
+    </script>
+</body>
+</html>
